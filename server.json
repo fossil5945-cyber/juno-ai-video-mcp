@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "kr.junocommerce/ai-video-data",
+  "title": "JUNO COMMERCE AI video data",
+  "description": "Open AI film festival deadlines and official AI video model specs. Read-only.",
+  "version": "1.1.1",
+  "websiteUrl": "https://junocommerce.kr/en/data/",
+  "icons": [
+    {
+      "src": "https://junocommerce.kr/icon.svg",
+      "mimeType": "image/svg+xml"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://junocommerce.kr/mcp"
+    }
+  ]
+}

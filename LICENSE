@@ -1,0 +1,24 @@
+Documentation and metadata — JUNO COMMERCE AI video data (MCP server)
+=======================================================================
+
+Copyright (c) 2026 JUNO COMMERCE — https://junocommerce.kr/
+
+The documentation and metadata in this repository, and the two public datasets it
+describes (Open AI film festivals and AI video contests; AI video generation
+models: official specifications), are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0).
+
+  License text: https://creativecommons.org/licenses/by/4.0/legalcode
+  Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+
+Attribution: credit "JUNO COMMERCE" together with the URL of the dataset you use:
+
+  - JUNO COMMERCE, "Open AI film festivals and AI video contests",
+    https://junocommerce.kr/data/ai-festivals/
+  - JUNO COMMERCE, "AI video generation models: official specifications",
+    https://junocommerce.kr/data/ai-models/
+
+The licence covers those two datasets only. It does not cover the videos, board
+posts or other pages of https://junocommerce.kr/.
+
+This repository contains documentation only; it contains no server source code.
