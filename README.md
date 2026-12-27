@@ -1,5 +1,7 @@
 # JUNO COMMERCE AI video data — MCP server
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/fossil5945-cyber/juno-ai-video-mcp)
+
 **Read-only remote MCP server providing public AI video festival deadlines (24 events) and AI video model specifications (13 models) from JUNO COMMERCE.**
 
 - **Endpoint:** `https://junocommerce.kr/mcp` — Streamable HTTP (POST JSON-RPC), no authentication, read-only
