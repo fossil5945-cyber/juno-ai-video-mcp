@@ -2,7 +2,7 @@
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/fossil5945-cyber/juno-ai-video-mcp)
 
-**Read-only remote MCP server providing public AI video festival deadlines (24 events) and AI video model specifications (13 models) from JUNO COMMERCE.**
+**Read-only remote MCP server from JUNO COMMERCE: public AI video festival deadlines (36 events), AI video model specifications (13 models), and recent AI videos on YouTube in order of view count.**
 
 - **Endpoint:** `https://junocommerce.kr/mcp` — Streamable HTTP (POST JSON-RPC), no authentication, read-only
 - **Registry name:** `kr.junocommerce/ai-video-data`
@@ -15,15 +15,18 @@
 
 | Tool | What it returns | Filters |
 | --- | --- | --- |
-| `list_ai_festivals` | AI film festivals and AI video contests whose entry deadline has not passed: deadline, region (in or outside Korea), allowed length, entry fee, prize, subtitle rule and official URL, sorted by deadline | `deadline_from`, `deadline_to`, `region`, `free_only`, `length_sec` |
-| `list_ai_video_models` | AI video generation models compared by official specification: maximum clip length, resolutions, native audio, open weights and official API price | `developer`, `min_duration_sec`, `native_audio`, `open_weights` |
+| `list_ai_festivals` | AI film festivals and AI video contests whose entry deadline has not passed: deadline, region (in or outside Korea), allowed length, entry fee, prize, subtitle rule and official URL, sorted by deadline | `deadline_from`, `deadline_to`, `region`, `free_only`, `length_sec`, `id`, `offset` |
+| `list_ai_video_models` | AI video generation models compared by official specification: maximum clip length, resolutions, native audio, open weights and official API price | `developer`, `min_duration_sec`, `native_audio`, `open_weights`, `id`, `offset` |
+| `list_ai_video_rankings` | AI-made videos (short films, music videos, ads, festival entries) published on YouTube in the last 7 or 30 days, in order of the view count YouTube reports; refreshed twice a day. It is not a chart of all of YouTube: only videos found with a fixed set of AI-video search terms and labelled as AI are listed. No score or growth figure is calculated. | `period`, `category`, `limit`, `offset` |
 | `how_to_contact_juno` | How a person can ask JUNO COMMERCE to make a video (inquiry form, email, KakaoTalk channel). It does not send anything. | none |
 
-All three tools are read-only and need no API key or sign-in.
+All four tools are read-only and need no API key or sign-in.
 
-Every value was read from the organiser's or developer's own page on the date in `checked`; `null` means the official page did not state it. Rules and prices change, so confirm on the linked official page before submitting or buying.
+In the festival and model data, every value was read from the organiser's or developer's own page on the date in `checked`; `null` means the official page did not state it. Rules and prices change, so confirm on the linked official page before submitting or buying.
 
-Snapshot at 2026-12-25: **24** AI film festivals and contests, **13** AI video generation models. The live `count` in the tool's answer is authoritative.
+Snapshot at 2026-12-30: **36** AI film festivals and contests, **13** AI video generation models. The live `count` in the tool's answer is authoritative.
+
+The data of `list_ai_video_rankings` comes from YouTube (YouTube API Services). It is separate from the two datasets and is **not** under CC BY 4.0. When you show its results, name YouTube as the source and keep the link to each video. The same list as a page: https://junocommerce.kr/en/tools/ai-video-rankings/ · YouTube Terms of Service: https://www.youtube.com/t/terms
 
 ## Connect
 
@@ -81,7 +84,7 @@ Claude Desktop's JSON config file is for local stdio servers; for a remote serve
 
 ## Public data — plain HTTPS files (no MCP client needed)
 
-Everything the server returns is also published as free, read-only files. Licensed CC BY 4.0 (see [License](#license)).
+The festival and model data the server returns is also published as free, read-only files. Licensed CC BY 4.0 (see [License](#license)). The YouTube list is not part of these files.
 
 - Data index: https://junocommerce.kr/data/
 - AI film festivals and contests (JSON): https://junocommerce.kr/api/ai-festivals.json
@@ -106,7 +109,7 @@ Everything the server returns is also published as free, read-only files. Licens
 
 - `server.json` in this repository follows the Official MCP Registry server schema
   (https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json), using the
-  live endpoint's published values (version 1.1.1, as reported by `initialize` and
+  live endpoint's published values (version 1.3.0, as reported by `initialize` and
   https://junocommerce.kr/mcp/server-card).
 - The Official MCP Registry entry currently lists version 1.1.0 (published 2026-12-25).
 
@@ -122,8 +125,8 @@ When you use them, credit **JUNO COMMERCE** together with the URL of the dataset
 - JUNO COMMERCE, "Open AI film festivals and AI video contests", https://junocommerce.kr/data/ai-festivals/
 - JUNO COMMERCE, "AI video generation models: official specifications", https://junocommerce.kr/data/ai-models/
 
-The licence covers those two datasets only — not the videos, board posts or other pages of
-https://junocommerce.kr/. A `license` inside a model item is that model's own licence for its
+The licence covers those two datasets only — not the results of `list_ai_video_rankings` (their source
+is YouTube), and not the videos, board posts or other pages of https://junocommerce.kr/. A `license` inside a model item is that model's own licence for its
 weights, not the licence of the dataset.
 
 The documentation and metadata in this repository are provided under the same CC BY 4.0

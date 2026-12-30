@@ -3,7 +3,7 @@
   "name": "kr.junocommerce/ai-video-data",
   "title": "JUNO COMMERCE AI video data",
   "description": "Open AI film festival deadlines and official AI video model specs. Read-only.",
-  "version": "1.1.1",
+  "version": "1.3.0",
   "websiteUrl": "https://junocommerce.kr/en/data/",
   "icons": [
     {
